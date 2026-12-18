@@ -1,0 +1,130 @@
+services:
+  kamailio:
+    image: kamailio:igrs_2026
+    container_name: kamailio_acme
+    hostname: acme.operador
+    networks:
+      sipnet:
+        aliases:
+          - acme.operador
+          - sipnet.acme
+    environment:
+      - SIP_DOMAIN=acme.operador
+      - REDIS_HOST=sipnet.redis
+      - REDIS_PORT=6379
+      - SEMS_HOST=sipnet.sems
+      - SEMS_PORT=5050
+      - TEAM_LEADER_AOR=sip:alice@acme.operador
+      - WITH_DB=no
+    volumes:
+      - ./scripts/app.cfg:/etc/kamailio/kamailio.cfg:ro
+      - ./scripts/app.py:/etc/kamailio/app.py:ro
+    depends_on:
+      - redis
+      - sems
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis_acme
+    hostname: sipnet.redis
+    networks:
+      - sipnet
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+
+  gnmi:
+    build: ./gnmi
+    container_name: gnmi_acme
+    hostname: sipnet.gnmi
+    networks:
+      - sipnet
+    environment:
+      - REDIS_HOST=sipnet.redis
+      - REDIS_PORT=6379
+      - GNMI_PORT=9339
+    ports:
+      - "9339:9339"
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  sems:
+    image: ms:igrs_2026
+    container_name: sems_acme
+    hostname: sipnet.sems
+    networks:
+      - sipnet
+    volumes:
+      - ./config/sems.conf:/sems/sems.conf:ro
+      - ./config/sems.conf:/usr/local/etc/sems/sems.conf:ro
+    restart: unless-stopped
+
+  terminal_alice:
+    image: twinkle:igrs_2026
+    container_name: twinkle_alice
+    hostname: sipnet.alice
+    networks:
+      - sipnet
+    environment:
+      - DISPLAY=host.docker.internal:0
+    entrypoint: ["sh", "/root/start.sh"]
+    volumes:
+      - ./config/Alice.cfg:/tmp/twinkle/Alice.cfg:ro
+      - ./config/twinkle_alice.sys:/tmp/twinkle/twinkle.sys:ro
+      - ./scripts_aux/.asoundrc:/root/.asoundrc:ro
+      - ./scripts_aux/start.sh:/root/start.sh:ro
+      - twinkle-alice:/root/.twinkle
+    depends_on:
+      - kamailio
+    restart: unless-stopped
+
+  terminal_bob:
+    image: twinkle:igrs_2026
+    container_name: twinkle_bob
+    hostname: sipnet.bob
+    networks:
+      - sipnet
+    environment:
+      - DISPLAY=host.docker.internal:0
+    entrypoint: ["sh", "/root/start.sh"]
+    volumes:
+      - ./config/Bob.cfg:/tmp/twinkle/Bob.cfg:ro
+      - ./config/twinkle_bob.sys:/tmp/twinkle/twinkle.sys:ro
+      - ./scripts_aux/.asoundrc:/root/.asoundrc:ro
+      - ./scripts_aux/start.sh:/root/start.sh:ro
+      - twinkle-bob:/root/.twinkle
+    depends_on:
+      - kamailio
+    restart: unless-stopped
+
+  terminal_manel:
+    image: twinkle:igrs_2026
+    container_name: twinkle_manel
+    hostname: sipnet.manel
+    networks:
+      - sipnet
+    environment:
+      - DISPLAY=host.docker.internal:0
+    entrypoint: ["sh", "/root/start.sh"]
+    volumes:
+      - ./config/Manel.cfg:/tmp/twinkle/Manel.cfg:ro
+      - ./config/twinkle_manel.sys:/tmp/twinkle/twinkle.sys:ro
+      - ./scripts_aux/.asoundrc:/root/.asoundrc:ro
+      - ./scripts_aux/start.sh:/root/start.sh:ro
+      - twinkle-manel:/root/.twinkle
+    depends_on:
+      - kamailio
+    restart: unless-stopped
+
+networks:
+  sipnet:
+    driver: bridge
+
+volumes:
+  redis-data:
+  twinkle-alice:
+  twinkle-bob:
+  twinkle-manel:
