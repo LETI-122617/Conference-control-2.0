@@ -1,0 +1,78 @@
+module acme-conference-kpis {
+  yang-version 1.1;
+  namespace "urn:acme:operador:conference-kpis";
+  prefix acme-kpi;
+
+  import ietf-yang-types {
+    prefix yang;
+  }
+
+  organization "ACME Operador - IGRS 2026/27";
+  description
+    "Modelo YANG de monitorização de KPIs do serviço ConferenceControl 2.0,
+     distinguindo métricas persistentes (armazenamento durável) e não persistentes
+     (estado e contadores em memória volátil).";
+
+  revision "2026-12-16" {
+    description "Versão inicial dos KPIs das salas comum e de equipa.";
+  }
+
+  container conference-kpis {
+    config false;
+    description "Indicadores de desempenho (KPIs) do serviço de conferências.";
+
+    container persistent {
+      description "Métricas acumuladas em armazenamento persistente (Redis AOF).";
+
+      leaf total-conferences {
+        type yang:counter64;
+        description "Número total de conferências efetuadas (comum + equipa).";
+      }
+      leaf common-room-conferences {
+        type yang:counter64;
+        description "Número total de conferências efetuadas na sala comum.";
+      }
+      leaf team-room-conferences {
+        type yang:counter64;
+        description "Número total de conferências efetuadas na sala de equipa.";
+      }
+      leaf failed-conference-attempts {
+        type yang:counter64;
+        description "Tentativas de conferência falhadas por indisponibilidade do servidor SEMS ou falha de rede.";
+      }
+      leaf rejected-conference-attempts {
+        type yang:counter64;
+        description "Tentativas de conferência recusadas por controlo de acesso (403, 480 ou 603).";
+      }
+    }
+
+    container non-persistent {
+      description "Métricas voláteis em memória (reiniciadas no arranque do serviço).";
+
+      leaf uptime-conferences {
+        type yang:gauge64;
+        description "Conferências efetuadas desde o último arranque.";
+      }
+      leaf uptime-failed-attempts {
+        type yang:gauge64;
+        description "Tentativas falhadas por erro de rede/servidor desde o último arranque.";
+      }
+      leaf uptime-rejected-attempts {
+        type yang:gauge64;
+        description "Tentativas recusadas desde o último arranque.";
+      }
+      leaf active-common-participants {
+        type uint32;
+        description "Número de participantes atualmente ligados à sala comum.";
+      }
+      leaf active-team-participants {
+        type uint32;
+        description "Número de participantes atualmente ligados à sala de equipa.";
+      }
+      leaf team-room-open {
+        type boolean;
+        description "Indica se a sala de equipa se encontra aberta pelo Chefe de Equipa.";
+      }
+    }
+  }
+}
