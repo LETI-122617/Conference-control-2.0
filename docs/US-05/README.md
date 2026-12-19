@@ -57,7 +57,7 @@ sequenceDiagram
         Bob->>Kamailio: F6: ACK sip:sipnet.sems:5050 (UDP, Route: acme.operador)
         Kamailio->>SEMS: F7: ACK sip:sipnet.sems:5050 (UDP)
     end
-    Bob<-->SEMS: Media RTP 1 (Bob :7777 <-> SEMS :1024)
+    Bob<<-->>SEMS: Media RTP 1 (Bob :7777 <-> SEMS :1024)
 
     Note over Alice, SEMS: === ALICE ENTRA NA SALA COMUM (DIÁLOGO 2) ===
     rect rgb(230, 245, 255)
@@ -73,7 +73,7 @@ sequenceDiagram
         Alice->>Kamailio: F13: ACK sip:sipnet.sems:5050 (UDP, Route: acme.operador)
         Kamailio->>SEMS: F14: ACK sip:sipnet.sems:5050 (UDP)
     end
-    Alice<-->SEMS: Media RTP 2 (Alice :8888 <-> SEMS :1026) [Áudio misturado Bob + Alice]
+    Alice<<-->>SEMS: Media RTP 2 (Alice :8888 <-> SEMS :1026) [Áudio misturado Bob + Alice]
 
     Note over Alice, SEMS: === ALICE ABANDONA A SALA (FIM DO DIÁLOGO 2 | DIÁLOGO 1 CONTINUA) ===
     rect rgb(255, 245, 230)
