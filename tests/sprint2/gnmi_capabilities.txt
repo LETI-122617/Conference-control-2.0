@@ -1,0 +1,6 @@
+gNMI version: 0.8.0
+supported models:
+  - acme-conference-kpis, ACME Operador, 1.0.0
+supported encodings:
+  - JSON_IETF
+  - JSON
