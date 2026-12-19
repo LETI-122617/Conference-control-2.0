@@ -54,7 +54,7 @@ sequenceDiagram
         Alice->>Kamailio: F6: ACK sip:sipnet.sems:5050 (UDP, Route: acme.operador)
         Kamailio->>SEMS: F7: ACK sip:sipnet.sems:5050 (UDP)
     end
-    Alice<-->SEMS: Media RTP 1 (Alice <-> SEMS sala team)
+    Alice<<-->>SEMS: Media RTP 1 (Alice <-> SEMS sala team)
 
     Note over Alice, Kamailio: === 2. PEDIDO DO BOB SUSPENSO E REJEITADO COM (*) ===
     rect rgb(255, 235, 235)
