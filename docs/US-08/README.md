@@ -58,7 +58,7 @@ sequenceDiagram
         Bob->>Kamailio: F25: ACK sip:sipnet.sems:5050 (UDP, Route: acme.operador)
         Kamailio->>SEMS: F26: ACK sip:sipnet.sems:5050 (UDP)
     end
-    Bob<-->SEMS: Media RTP 2 (Bob <-> SEMS sala team) [Áudio misturado Alice + Bob]
+    Bob<<-->>SEMS: Media RTP 2 (Bob <-> SEMS sala team) [Áudio misturado Alice + Bob]
 
     Note over Alice, SEMS: === 2. ENCERRAMENTO (BOB SAI PRIMEIRO, CHEFE SAI POR ÚLTIMO) ===
     rect rgb(255, 245, 230)
