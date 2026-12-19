@@ -61,7 +61,7 @@ sequenceDiagram
         Kamailio->>Bob: F9: ACK sip:bob@sipnet.bob:5090 (loose_route)
     end
 
-    Alice<-->Bob: Media RTP Áudio Bidirecional (sipnet.alice:8888 <-> sipnet.bob:7777)
+    Alice<<-->>Bob: Media RTP Áudio Bidirecional (sipnet.alice:8888 <-> sipnet.bob:7777)
 
     rect rgb(255, 245, 230)
         Note over Alice, Bob: Transação 3 (BYE-200 OK) | branches: z9hG4bK-c3a / z9hG4bK-c3b | Fim Diálogo 1
